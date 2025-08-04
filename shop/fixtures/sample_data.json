@@ -1,0 +1,117 @@
+[
+  {
+    "model": "shop.category",
+    "pk": 1,
+    "fields": {
+      "name": "Electronics",
+      "slug": "electronics"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": 2,
+    "fields": {
+      "name": "Books",
+      "slug": "books"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": 3,
+    "fields": {
+      "name": "Clothing",
+      "slug": "clothing"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 1,
+    "fields": {
+      "name": "Smartphone",
+      "description": "A modern smartphone with many features.",
+      "price": "699.99",
+      "stock": 50,
+      "image": "",
+      "category": 1,
+      "slug": "smartphone"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 2,
+    "fields": {
+      "name": "Novel Book",
+      "description": "A best-selling novel.",
+      "price": "19.99",
+      "stock": 100,
+      "image": "",
+      "category": 2,
+      "slug": "novel-book"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 3,
+    "fields": {
+      "name": "T-Shirt",
+      "description": "Comfortable cotton t-shirt.",
+      "price": "9.99",
+      "stock": 200,
+      "image": "",
+      "category": 3,
+      "slug": "t-shirt"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 4,
+    "fields": {
+      "name": "Laptop",
+      "description": "High-performance laptop for work and play.",
+      "price": "1299.99",
+      "stock": 30,
+      "image": "",
+      "category": 1,
+      "slug": "laptop"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 5,
+    "fields": {
+      "name": "Wireless Headphones",
+      "description": "Noise-cancelling wireless headphones.",
+      "price": "199.99",
+      "stock": 75,
+      "image": "",
+      "category": 1,
+      "slug": "wireless-headphones"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 6,
+    "fields": {
+      "name": "Cookbook",
+      "description": "A collection of delicious recipes.",
+      "price": "24.99",
+      "stock": 60,
+      "image": "",
+      "category": 2,
+      "slug": "cookbook"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 7,
+    "fields": {
+      "name": "Jeans",
+      "description": "Stylish and comfortable jeans.",
+      "price": "39.99",
+      "stock": 120,
+      "image": "",
+      "category": 3,
+      "slug": "jeans"
+    }
+  }
+]

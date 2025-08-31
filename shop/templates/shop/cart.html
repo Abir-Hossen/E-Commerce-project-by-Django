@@ -13,17 +13,23 @@
         </tr>
       </thead>
       <tbody>
+        <form method="post">
+        {% csrf_token %}
         {% for item in cart_items %}
         <tr>
           <td>{{ item.product.name }}</td>
-          <td>{{ item.quantity }}</td>
+          <td>
+            <input type="number" name="quantity_{{ item.product.pk }}" min="1" max="{{ item.product.stock }}" value="{{ item.quantity }}" style="width:70px;">
+            <a href="{% url 'shop:remove_from_cart' item.product.pk %}" class="btn btn-danger btn-sm ms-2">Remove</a>
+          </td>
           <td>${{ item.subtotal }}</td>
         </tr>
         {% endfor %}
       </tbody>
     </table>
-    <h4>Total: ${{ total }}</h4>
-    <a href="{% url 'shop:checkout' %}" class="btn btn-primary">Proceed to Checkout</a>
+  <h4>Total: ${{ total }}</h4>
+  <button type="submit" class="btn btn-secondary">Update Cart</button>
+  <a href="{% url 'shop:checkout' %}" class="btn btn-primary ms-2">Proceed to Checkout</a>
   {% else %}
     <p>Your cart is empty.</p>
   {% endif %}

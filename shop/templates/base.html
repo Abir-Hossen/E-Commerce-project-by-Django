@@ -16,10 +16,12 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="{% url 'shop:view_cart' %}">Cart</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'shop:contact' %}">Contact</a></li>
         {% if user.is_authenticated %}
+          <li class="nav-item"><span class="nav-link">Hello, {{ user.username }}</span></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'shop:view_cart' %}">Cart</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'shop:user_profile' %}">Profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'shop:order_history' %}">Orders</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'shop:logout' %}">Logout</a></li>
         {% else %}
           <li class="nav-item"><a class="nav-link" href="{% url 'shop:login' %}">Login</a></li>

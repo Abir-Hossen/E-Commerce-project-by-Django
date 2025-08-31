@@ -2,23 +2,52 @@
 {% load static %}
 {% block content %}
 <div class="container mt-4">
-  <h1>All Products</h1>
+  <h1>Product Catalog</h1>
+  <form method="get" class="row mb-4 g-2">
+    <div class="col-md-4">
+      <input type="text" name="q" class="form-control" placeholder="Search products..." value="{{ query }}">
+    </div>
+    <div class="col-md-4">
+      <select name="category" class="form-select">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+          <option value="{{ cat.slug }}" {% if selected_category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary w-100">Filter</button>
+    </div>
+  </form>
   <div class="row">
     {% for product in products %}
       <div class="col-md-4 mb-4">
         <div class="card h-100">
           {% if product.image %}
             <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+          {% else %}
+            <img src="{% static 'shop/default_product.png' %}" class="card-img-top" alt="No Image">
           {% endif %}
           <div class="card-body">
             <h5 class="card-title">{{ product.name }}</h5>
             <p class="card-text">{{ product.description|truncatewords:15 }}</p>
-            <p class="card-text"><strong>${{ product.price }}</strong></p>
+            <p class="card-text"><strong>Price:</strong> ${{ product.price }}</p>
+            <p class="card-text"><strong>Stock:</strong> <span class="badge bg-secondary">{{ product.stock }}</span></p>
+            <p class="card-text"><strong>Category:</strong> <span class="badge bg-info">{{ product.category.name }}</span></p>
             <a href="{% url 'shop:product_detail' product.pk %}" class="btn btn-primary">View Details</a>
-            <a href="{% url 'shop:add_to_cart' product.pk %}" class="btn btn-success">Add to Cart</a>
+            {% if user.is_authenticated %}
+              <form method="post" action="{% url 'shop:add_to_cart' product.pk %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success">Add to Cart</button>
+              </form>
+            {% else %}
+              <span class="text-muted">Login to add to cart</span>
+            {% endif %}
           </div>
         </div>
       </div>
+    {% empty %}
+      <div class="col-12"><div class="alert alert-warning">No products found.</div></div>
     {% endfor %}
   </div>
 </div>

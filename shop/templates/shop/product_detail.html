@@ -13,7 +13,14 @@
       <p>{{ product.description }}</p>
       <p><strong>Price:</strong> ${{ product.price }}</p>
       <p><strong>Stock:</strong> {{ product.stock }}</p>
-      <a href="{% url 'shop:add_to_cart' product.pk %}" class="btn btn-success">Add to Cart</a>
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="quantity" class="form-label">Quantity</label>
+          <input type="number" min="1" max="{{ product.stock }}" value="1" name="quantity" id="quantity" class="form-control" style="width:100px;">
+        </div>
+        <button type="submit" class="btn btn-success">Add to Cart</button>
+      </form>
     </div>
   </div>
 </div>
